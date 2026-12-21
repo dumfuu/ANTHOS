@@ -1533,7 +1533,8 @@ function installUI(){
 function loadLocation(){
  let item,problem;
  try{item=unpack(location.hash)}catch(e){problem=e.message}
- if(!problem||!live)present(item?.spec||parse(examples[0][1]),item?.gift);
+ if(item)present(item.spec,item.gift);
+ else if(!live){live={code:'',note:''};$('code').value='';$('caption').hidden=true}
  if(problem){if(giving)toast(problem);else errorText(problem)}
 }
 function failure(text){$('failure').textContent=text;$('failure').hidden=false}
@@ -1544,7 +1545,7 @@ function resume(){
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;failure('Restoring the bouquet…')});
 canvas.addEventListener('webglcontextrestored',()=>{
  try{
-  gpu=renderer(canvas);gpu.upload(closedBox?boxModel():bouquet(live));paused=false;
+  gpu=renderer(canvas);if(live?.code)gpu.upload(closedBox?boxModel():bouquet(live));paused=false;
   $('failure').hidden=true;skip();resume();
  }catch{failure('Reopen the page to restore the 3D view.')}
 });
