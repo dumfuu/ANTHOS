@@ -50,7 +50,10 @@ function validate(d){
   for(const x of d[key])check(fields(x,schema)&&seedTest(x.seed)&&isHex(x.c)&&schema.id(x.id)&&(key!=='groups'||schema.n(x.n)));
  }
  const [n,g]=counts(d);check(n<=100&&g<=50,'Allow up to 100 flowers and 50 foliage stems.');
- if(d.legacy!==undefined)parse(d.legacy);
+ if(d.legacy!==undefined){
+  const old=migrate(parse(d.legacy));
+  check(old.seed===d.seed&&old.settings.style===d.settings.style&&['groups','wraps','ties'].every(k=>old[k].length===d[k].length&&old[k].every((a,i)=>Object.keys(a).every(field=>a[field]===d[k][i][field]))),'Inconsistent V0.1 recipe.');
+ }
  return d;
 }
 const assetType=id=>id[0]==='W'?'wraps':id[0]==='T'?'ties':'groups';

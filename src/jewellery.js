@@ -70,10 +70,10 @@ function adorn(m,p,a,i,waist,total){
  }else if(key==='L'){
   band(m,r,y,.076*v.width,c);
   for(let j=0;j<n;j++)for(let k of a.pattern==='Double'?[-1,1]:[1]){
-   tube(m,sample(8,t=>ring((j+t)*T/n,r+.012,y+k*v.width*(.031+.081*(a.pattern==='Diamond'?1-abs(2*t-1):sin(t*PI))))),.013,c,4);
+   tube(m,sample(8,t=>ring(theta+(j+t)*T/n,r+.012,y+k*v.width*(.031+.081*(a.pattern==='Diamond'?1-abs(2*t-1):sin(t*PI))))),.013,c,4);
   }
  }else if(key==='P'||key==='F'){
-  const line=t=>ring(t*T,r+.044,y-.063*sin(t*T*(key==='F'?3:1)));
+  const line=t=>ring(theta+t*T,r+.044,y-.063*sin(t*T*(key==='F'?3:1)));
   tube(m,sample(n*2,line),.01,key==='P'?c:[116,89,69],4);
   for(let j=0;j<n;j++){
    const q=line(j/n),rad=min(.086,.945*PI*(r+.042)/n)*v.size;

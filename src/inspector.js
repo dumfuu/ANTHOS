@@ -17,7 +17,7 @@ function switchEditor(s,key=null){
 }
 const categoryName={groups:'Botanicals',wraps:'Wrapping',ties:'Accessories'};
 function openChooser(i){
- openFamily(i);drawer('library');if(!compact.matches)$('find').focus();
+ $('criteria').hidden=true;openFamily(i);drawer('library');if(!compact.matches)$('find').focus();
 }
 function inspect(){
  const panel=$('editor');totals();

@@ -44,7 +44,7 @@ function criteria(){
  const panel=$('criteria');panel.replaceChildren();
  const values=allAssets.filter(matchesFamily).map(id=>plants[id]);
  function add(k,name,vals){select(panel,name,vals,filters[k],v=>{filters[k]=v;drawTiles()})}
- add('sort','Sort',['Featured','A to Z','Recent','Most used','Newest']);
+ add('sort','Sort',['Featured','A to Z','Recently used','Most used','Newest']);
  add('colour','Colour',['All','Red','Pink','Orange','Yellow','Green','Blue','Purple','White','Black']);
  if(family<2){
   add('size','Size',['All','Small','Medium','Large']);
@@ -77,7 +77,7 @@ function selection(){
   const key=assetType(id),a=item(id,choice);
   if(plants[id])a.n=amount;
   if(!change(()=>design[key].push(a),null,'structure'))return;
-  usage[id]={Recent:Date.now(),'Most used':(usage[id]?.['Most used']||0)+1};
+  usage[id]={'Recently used':Date.now(),'Most used':(usage[id]?.['Most used']||0)+1};
   persist('usage',usage);selectionKey=null;section='Stems';inspect();
   chosen='';drawTiles();selection();toast(assetName(id)+' added');
  });add.id='add';

@@ -38,6 +38,9 @@ body.enchanted #canvas{animation:spell 2.1s both}
 #piece.letter{border-radius:16px;background:#221e29e6;border:1px solid #e5c39861;padding:17px 26px;min-width:190px}
 body.giving #caption{display:flex;margin:0 auto}
 body.giving #controls{bottom:6px}
+#toast{bottom:calc(70px + env(safe-area-inset-bottom))}
+#piece span{unicode-bidi:plaintext}
+@media(max-height:540px){#room .rail.opened .dismiss{display:flex}body.giving #controls{bottom:2px}}
 body.giving #edit{font-size:14px}
 body.giving #room{grid-template-rows:auto minmax(0,1fr) auto}
 body.giving #room footer{grid-column:1;grid-row:3;padding:6px 0;min-width:0}
@@ -53,3 +56,7 @@ body.giving #room footer{grid-column:1;grid-row:3;padding:6px 0;min-width:0}
 #publishedResult .field{display:block}
 #publishedResult input{margin:6px 0 12px}
 
+
+#authCode a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--gold)}
+#authCode code{user-select:all;font-size:22px;letter-spacing:.08em}
+#connection{color:var(--gold)}

@@ -1,12 +1,14 @@
 # Changelog
 
-## V0.1 — Phase 0 migration (2026-12-28)
+## V1.0 · review build
 
-- Retained the existing empty-startup application, history and Pages entry point unchanged.
-- Archived the identical standalone HTML, original handbook, planning and historical notes.
-- Established a recoverable V0.1 baseline and V1.0 development workflow.
-- No application functionality or appearance changes.
+- The visual creator adds search, favourites, HEX colour, group controls, history and six studio arrangements.
+- Expanded the catalogue to 50 flowers, 22 foliage models, 13 wrapping materials and 16 grip decorations. Raised independent limits to 100 flowers and 50 foliage stems.
+- Added five-layer wrapping, two-sided finishes, environmental lighting and local lantern lights.
+- Added an explicit-save album, backups, versioned portable links, configurable GitHub publishing and customizable animated gifts.
+- Added per-device credential setup, optional encrypted storage and a GitHub App relay for individually authorized collaborators. The public setup link carries no credential.
+- Retained empty startup and the V0.1 parser, gifts and layout. Legacy code entry is available in Settings.
 
-## V0.1 — original release (2026-12-21)
+## V0.1 · migration
 
-See [original release changelog](docs/archive/V0.1-original-CHANGELOG.md) for the original feature list and historical testing.
+Retained the original HTML, production history, standalone application, planning and release documentation. See the [original changelog](docs/archive/V0.1-original-CHANGELOG.md).

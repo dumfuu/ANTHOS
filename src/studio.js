@@ -10,19 +10,23 @@ function updateTools(){
  const empty=!hasDesign();
  $('welcome').hidden=!empty||giving;
  $('controls').hidden=empty||closedBox;
- $('remix').hidden=giving;
+ $('remix').hidden=giving||!design.groups.length;
  $('history').hidden=giving;
  $('save').disabled=$('send').disabled=empty;
  $('back').disabled=!past.length;$('forward').disabled=!future.length;
  $('code').value=design.legacy||'';
  live={code:design.legacy||'',note:design.gift.note||''};
+ if(!giving){
+  $('caption').hidden=!live.note;
+  $('piece').classList.remove('letter');$('piece').textContent=live.note;
+ }
  totals();legacyMode();resize();
 }
 function renderNow(animate=false){
  clearTimeout(renderTimer);cancelAnimationFrame(renderFrame);
  renderTimer=renderFrame=0;
  if(closedBox)gpu.upload(boxModel(design.gift));
- else if(hasDesign())gpu.upload(designMesh(design));
+ else if(design.groups.length||design.ties.length||design.wraps.some(x=>!x.hidden))gpu.upload(designMesh(design));
  else gpu.clear();
  gpu.light(lightFor(design,giving));skip();
  if(animate&&pref.animate&&!closedBox){birth=performance.now();$('skip').hidden=false}
@@ -42,6 +46,7 @@ function change(fn,el=null,kind='shape'){
  try{
   fn();
   if(kind!=='light'&&kind!=='gift')delete design.legacy;
+  if(kind==='gift'&&design.legacy&&prev.gift.note!==design.gift.note)design.legacy=design.legacy.split('|')[0];
   validate(design);
  }catch(e){design=prev;toast(e.message);inspect();return false}
  if(!el||dragTarget!==el)push(prev);
@@ -58,7 +63,7 @@ function change(fn,el=null,kind='shape'){
 function historyStep(src,dest){
  if(!src.length||giving)return;
  editing="";dest.push(design);design=src.pop();dragTarget=null;clearFragment();
- updateTools();switchEditor(section);renderNow();errorText('');
+ const current=selectionKey;updateTools();switchEditor(section,current);renderNow();errorText('');
 }
 function loadDesign(d,record=true,uid=""){
  validate(d);if(record)push(copy(design));
@@ -67,7 +72,7 @@ function loadDesign(d,record=true,uid=""){
  mode();switchEditor('Stems');updateTools();reset();renderNow(true);
  drawer('');errorText('');hidePanel();
 }
-function remix(){if(design.groups.length)change(()=>shuffle(design));else toast('Add botanicals to shuffle.')}
+function remix(){if(design.groups.length){change(()=>shuffle(design));if(!selectionKey)inspect()}else toast('Add botanicals to shuffle.')}
 function drawer(name){
  for(const id of ['composition','library'])$(id).classList.toggle('opened',compact.matches&&id===name);
  root.classList.toggle('expanded',compact.matches&&!!name);resize();
@@ -106,6 +111,7 @@ function installStudio(){
  document.querySelectorAll('.dismiss').forEach(el=>el.onclick=()=>drawer(''));
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)root.classList.remove('focus');resize()});
  document.addEventListener('change',()=>dragTarget=null);
+ document.addEventListener('pointerup',()=>dragTarget=null);
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){drawer('');if(root.classList.contains('focus'))focusView()}
   if(e.target.matches('input,textarea,select')||!$('panel').hidden)return;

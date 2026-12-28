@@ -52,7 +52,7 @@ function sharePanel(){
   if(!value){hosted='';persist('host','');refresh();return}
   try{
    const u=new URL(value);
-   if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||secret&&value.includes(secret))throw Error();
+   if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||publisher.hasSecret(value))throw Error();
    hosted=u.href;persist('host',hosted);host.setCustomValidity('');
   }catch{hosted='';host.setCustomValidity('Enter an HTTPS address without a query or fragment.')}
   refresh();

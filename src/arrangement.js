@@ -27,7 +27,9 @@ function arrange(d){
    let dist=0;
    for(let k=0;k<i;k++){
     const p=heads[k],l=u*p.x+v*p.z;
-    const gap=(h.s+p.s)*(natural?.802:.732)*(h.j===p.j?h.opts.spacing:(o.spacing??100)/100);
+    const global=(o.spacing??100)/100;
+    const local=h.j===p.j?h.opts.spacing:global*.66+h.opts.spacing*.34;
+    const gap=(h.s+p.s)*(natural?.802:.732)*local;
     const disc=gap*gap-(p.x*p.x+p.z*p.z-l*l);
     if(disc>0)dist=max(dist,l+sqrt(disc));
    }
@@ -44,8 +46,19 @@ function arrange(d){
   }
   mx+=h.x*h.s**2;mz+=h.z*h.s**2;w+=h.s**2;
  }
- for(const h of heads){
-  h.x=(h.x-mx/w)*(cascade?.916:1);h.z=(h.z-mz/w)*(cascade?1.13:1);
+ for(const [i,h] of heads.entries()){
+  // Ease towards a regular spiral as randomness falls. A perimeter-only
+  // design keeps a central opening even if every group has the same setting.
+  const radius=area*sqrt((i+.12)/n)*1.51*h.opts.spacing;
+  const theta=offset+i*gold,regular=h.place==='Auto'?clamp(1-h.opts.randomness*2.3):0;
+  h.x=lerp(h.x-mx/w,cos(theta)*radius,regular);
+  h.z=lerp(h.z-mz/w,sin(theta)*radius,regular);
+  if(h.place==='Perimeter'&&n>1){
+   const a=Math.hypot(h.x,h.z)<.1?theta:Math.atan2(h.z,h.x);
+   const r=max(.92*area*h.opts.spacing,Math.hypot(h.x,h.z));
+   h.x=r*cos(a);h.z=r*sin(a);
+  }
+  h.x=h.x*(cascade?.916:1);h.z=h.z*(cascade?1.13:1);
   reach=max(reach,Math.hypot(h.x,h.z)+h.s);
  }
  reach=max(.51+.096*sqrt(greens.length),reach);
@@ -63,7 +76,7 @@ function arrange(d){
   const tilt=clamp((n===1?(spire?.271:.652):(.165+.959*u+r(-.243,.243)*t)*(spire?.59:1))*v.tilt,0,1.44);
   const dir=h.dir=ring(a+r(-.51,.51)*t,sin(tilt),cos(tilt));
   const y=height*v.height-reach*.385*u*u-(cascade?z*.391:0)+v.variation*r(-1,1)*(natural?1.19:.49)*(.43+t);
-  h.s*=1+r(-.14,.14)*t;h.p=plus([x,max(.28,y),z],dir,-h.s*(spire?.222:.334));
+  h.s*=1+r(-.14,.14)*t;h.p=plus([x,max((cascade?.46:.646)*height*v.height,y),z],dir,-h.s*(spire?.222:.334));
   h.spin*=.21+t;h.leaves=n<23?2:n<49?1:r()<.65?1:0;
  }
  greens.forEach((h,i)=>{
@@ -109,7 +122,11 @@ function stemMesh(h,plan){
 }
 function designMesh(d){
  if(d.legacy)return bouquet(parse(d.legacy));
- const p=arrange(d),m=new Mesh(d.seed,max(8192,p.all.length*3500));
+ const p=arrange(d);
+ // Size the arena before constructing dense mixed bouquets to avoid doubling
+ // the high-water mark of memory on phones.
+ const estimate=p.all.reduce((n,h)=>n+({AE:3320,BC:3700,BE:2570,BB:2430,BD:2080,BA:1900,XH:1360,AL:1830,AF:1670}[h.id]||960),2048);
+ const m=new Mesh(d.seed,3*estimate);
  for(const h of p.all){
   const run=stemMesh(h,p);
   const n=m.count+run.length/36;

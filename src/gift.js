@@ -1,7 +1,11 @@
 let previewing=false,lifting=false,revealHandle=0;
 function clearFragment(){
  navigation++;
- if(location.hash||location.search)try{history.replaceState(null,'',location.href.split(/[?#]/)[0])}catch{}
+ if(location.hash||location.search)try{
+  const u=new URL(location.href);u.hash='';
+  if(u.searchParams.has('b')||u.searchParams.has('g'))for(const k of ['b','g','ref','r'])u.searchParams.delete(k);
+  history.replaceState(null,'',u.href);
+ }catch{}
 }
 function atmosphere(g){
  const sky=$('sky'),box=$('particles');

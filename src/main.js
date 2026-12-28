@@ -1,6 +1,11 @@
 let navigation=0;
 async function loadLocation(){
  const turn=++navigation;
+ if(location.hash==='#publisher'){
+  await publisher.ready;
+  if(turn===navigation)publishSettings();
+  return;
+ }
  try{
   const old=unpack(location.hash),m=/^#(s|g)=([\w-]+)$/.exec(location.hash);
   let item=old?{design:migrate(old.spec),gift:old.gift}:m?{design:decodeDesign(m[2]),gift:m[1]==='g'}:null;

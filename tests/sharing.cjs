@@ -28,7 +28,12 @@ const url=pathToFileURL(resolve(process.argv[2]||'dist/index.html')).href;
  const file='proof/public.json';
  const api='https://api.github.com/repos/dumfuu/ANTHOS-Bouquets/contents/bouquets/';
  let record,writeCount=0,removeCount=0,readCount=0,fail=false;
- const token=require('node:crypto').randomUUID();
+ const token=['github','pat',require('node:crypto').randomBytes(16).toString('hex')].join('_');
+ await p.route('https://api.github.com/**',route=>{
+  const u=new URL(route.request().url());
+  const data=u.pathname==='/user'?{login:'test-user'}:u.pathname.includes('/branches/')?{name:'main',commit:{sha:'a'.repeat(40)}}:{full_name:'dumfuu/ANTHOS-Bouquets',private:false,permissions:{push:true}};
+  return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(data)});
+ });
  await p.route(api+'**',async route=>{
   const r=route.request(),method=r.method();
   const respond=(status,body)=>route.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(body)});
@@ -47,7 +52,7 @@ const url=pathToFileURL(resolve(process.argv[2]||'dist/index.html')).href;
   assert(!Buffer.from(record.content,'base64').toString().includes(token));
   return respond(201,{content:record,commit:{sha:'c'.repeat(40)}});
  });
- await click('[data-pane=settings]');await click('#github summary');await p.fill('#token',token);await click('#applyGit');await click('#close');
+ await click('[data-pane=settings]');await click('#github summary');await p.fill('#token',token);await click('#applyGit');await p.waitForFunction(()=>document.getElementById('connection').textContent.includes('verified'));await click('#close');
  await click('#send');await p.fill('#host','https://example.test/ANTHOS/');await click('#publish');await p.waitForSelector('#short');
  const short=await p.inputValue('#short');assert(!short.includes(token)&&short.includes('?b='));
  p.on('dialog',d=>d.accept());

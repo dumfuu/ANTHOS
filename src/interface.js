@@ -40,6 +40,7 @@ function toast(msg){clearTimeout(toastID);$('toast').textContent=msg;$('toast').
 function errorText(msg){$('error').textContent=msg;$('hint').hidden=!!msg;$('code').setAttribute('aria-invalid',String(!!msg))}
 function hidePanel(){
  if($('panel').hidden)return;
+ if($('token'))$('token').value='';
  $('shade').hidden=$('panel').hidden=true;$('room').inert=false;
  prevFocus?.focus({preventScroll:true});
 }

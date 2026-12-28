@@ -1,6 +1,6 @@
-// Credentials live only in this page's closure. No recipient path can publish.
+// Publishing is explicit. Public reads never use a credential.
 const dataDefault={owner:'dumfuu',repo:'ANTHOS-Bouquets',branch:'main'};
-let destination={...dataDefault,...local('destination',{})},hosted=local('host',''),secret='',publishing=false;
+let destination={...dataDefault,...local('destination',{})},hosted=local('host',''),publishing=false;
 let published=local('published',[]);
 if(!Array.isArray(published))published=[];
 function repository(v){
@@ -12,28 +12,6 @@ function baseURL(){
  const u=new URL(hosted||location.href);
  if(!['https:','http:'].includes(u.protocol)||u.username||u.password||(hosted&&u.protocol!=='https:'))throw Error('Enter the HTTPS address of a V1.0 site.');
  u.search=u.hash='';return u;
-}
-function setupPublishing(){
- const panel=$('config');panel.replaceChildren();
- node('p',panel,'','Use a fine-grained token with Contents read and write access limited to a dedicated public repository. Keep it separate from the application.');
- const controls={};
- for(const [k,title] of [['owner','GitHub owner'],['repo','Data repository'],['branch','Branch']]){
-  controls[k]=textField(panel,title,destination[k],128);
-  controls[k].autocorrect='off';controls[k].autocapitalize='off';controls[k].spellcheck=false;
- }
- const token=field(panel,'Token for this tab','input','password');token.autocomplete='new-password';token.parentElement.classList.add('stack');
- token.id='token';token.placeholder=secret?'Token active · leave blank to keep':'Paste a restricted token';
- const save=btn(panel,'wide','Apply settings',()=>{
-  try{
-   const next=repository(Object.fromEntries(Object.entries(controls).map(([k,el])=>[k,el.value.trim()])));
-   if(token.value&&Object.values(next).some(s=>s.includes(token.value.trim())))throw Error('Check the repository details.');
-   if(next.owner!==destination.owner||next.repo!==destination.repo)secret='';
-   if(token.value)secret=token.value.trim();
-   token.value='';destination=next;persist('destination',destination);setupPublishing();toast('Publishing settings applied');
-  }catch(e){toast(e.message)}
- });save.id='applyGit';
- btn(panel,'wide','Forget token',()=>{secret='';token.value='';setupPublishing();toast('Token cleared')});
- node('small',panel,'','The token stays in memory until you clear it or reload. Only repository settings are saved.');
 }
 const validID=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{16}$/.test(id);
 function endpoint(dest,id){
@@ -102,7 +80,7 @@ async function publish(action='create',prev=null){
  const result=$('publishedResult'),status=$('shareError');
  status.textContent='';result.replaceChildren();
  try{
-  if(!secret)throw Error('Add a restricted token under Settings → GitHub publishing.');
+  publishing=true;const {token}=await publisher.current();
   const dest=repository(destination);
   if(prev&&JSON.stringify(prev.dest)!==JSON.stringify(dest))throw Error('Switch to the original data repository in Settings.');
   const remove=action==='remove',update=action==='update';
@@ -115,11 +93,11 @@ async function publish(action='create',prev=null){
   if(prev)body.sha=prev.sha;
   if(!remove){
    const content=JSON.stringify({anthos:1,gift,design:checkDesign(design)});
-   if(content.includes(secret))throw Error('Remove the credential from the design before sharing.');
+   if(publisher.hasSecret(content))throw Error('Remove the credential from the design before sharing.');
    body.content=toBase64(asBytes(content));
   }
   publishing=true;status.textContent='Waiting for GitHub…';
-  const json=await api(endpoint(dest,id),{method:remove?'DELETE':'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const json=await api(endpoint(dest,id),{method:remove?'DELETE':'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!json.commit?.sha||(!remove&&!/^[\da-f]{40}$/.test(json.content?.sha)))throw Error('Publication was not confirmed.');
   published=published.filter(r=>r.id!==id);
   if(!remove){
