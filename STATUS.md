@@ -1,8 +1,7 @@
-# V1.0 · development
+# V1.0 · develop · M2 botany
 
-Work on develop. Production [V0.1](https://dumfuu.github.io/ANTHOS/) and release/v0.1 are frozen. [Specification](docs/ANTHOS_V1.0_Planning.md).
+Production V0.1 and release/v0.1 frozen. See [plan](docs/ANTHOS_V1.0_Planning.md). Build with Node 18+ and `node build.cjs` into dist. Root HTML remains the old release until final packaging.
 
-## M1 · reproducible source
-Restored the original modules and applied the two GitHub startup changes. Node 18+ runs `node build.cjs` and `node tests/core.cjs`. The dist build matches Git blob 17b0c30b445e505825a582ec33f1ddd993d1abf3. All 470 V0.1 cases and 30 rejection tests passed. Self-contained output remains essential.
+M1 reproduced the original production blob. M2 adds plants, study(), botanical() and frond() in register, florist, garden and fronds. 50 flowers, 22 foliage including six fantasy assets. Original V0.1 render path is separate. Run tests/core.cjs and tests/flora.cjs with Node. The Chromium contact sheet (tests/plates.cjs, Playwright and Chrome) rendered without GL errors. Emissive faces reserved for the lighting pass.
 
-Next implement the expanded flora and deterministic designer model in src, then materials, lights, responsive editor, catalogue, sharing and gifts. Finally build the new root and standalone artifacts, update docs and verify in browsers. Physical Safari and actual publishing still need checking.
+Next wire deterministic arrangement and state, materials and lights, then visual creator, album, gifts, publishing, verification and release. No physical iOS test yet.

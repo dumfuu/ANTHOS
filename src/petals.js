@@ -21,6 +21,13 @@ function petal(m,f,a,rows,c,o={}){
     m.face(old[q],old[q+1],next[q+1],next[q],hue,g,(j+q)%2===1);
    }
   }
+  if(o.mark&&j>=2&&j<=3){
+   for(let l=0;l<n;l++){
+    const v=m.r(.17,.79),p=mix(old[l],old[l+1],v),q=mix(next[l],next[l+1],v);
+    const axis=unit(sub(q,p)),ink=mix(aubergine,[107,32,30],.46);
+    gem(m,mix(p,q,m.r(.19,.84)),axis,f.s*.017,f.s*m.r(.042,.108),ink,4);
+   }
+  }
   if(o.spots&&j===2){
    for(let l=0;l<n;l++)for(let k=0;k<2;k++){
     let v=mix(old[l],next[l+1],m.r(.14,.87));

@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 process.chdir(__dirname);
 const read=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
-const core='catalogue grammar math mesh petals flowers foliage arrange paper ornaments compose'.split(' ');
+const core='catalogue grammar math mesh petals flowers foliage arrange paper ornaments compose register florist garden fronds'.split(' ');
 const app='renderer settings camera sharing gift interface main'.split(' ');
 const bundle=parts=>parts.map(n=>'\n// ---- '+n+' ----\n'+read('src/'+n+'.js')).join('\n');
 function build(dir='dist'){
