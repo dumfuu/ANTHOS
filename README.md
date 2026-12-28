@@ -1,6 +1,6 @@
 # ANTHOS V1.0
 
-A low-poly floral design studio for desktop and mobile. This is the **develop review build**. The [production site](https://dumfuu.github.io/ANTHOS/) remains on V0.1 pending approval.
+A low-poly floral design studio for desktop and mobile. [Open ANTHOS V1.0](https://dumfuu.github.io/ANTHOS/), the stable production release.
 
 - [Windows standalone HTML](standalone/ANTHOS_V1.0.html) · download the raw file and open it in a modern WebGL browser.
 - [Hosting entry point](index.html) · serve over HTTPS for Safari. Use a V1.0 URL for new shared designs.

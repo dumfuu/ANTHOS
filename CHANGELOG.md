@@ -1,6 +1,8 @@
 # Changelog
 
-## V1.0 · review build
+## V1.0 · production release · 2026-12-28
+
+- Moved starter bouquets to Library → Templates. Normal startup leaves the canvas empty.
 
 - The visual creator adds search, favourites, HEX colour, group controls, history and six studio arrangements.
 - Expanded the catalogue to 50 flowers, 22 foliage models, 13 wrapping materials and 16 grip decorations. Raised independent limits to 100 flowers and 50 foliage stems.
