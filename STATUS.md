@@ -9,3 +9,6 @@ Data repo dumfuu/ANTHOS-Bouquets available. Sample gift on its v1-preview branch
 Node core, flora, design, finishes, codec and bridge tests passed. Chrome and WebKit on Windows exercised layout, local HTTP, 150 stems with 5 sheets and 5 trims, touch, gifts, album, backups and GitHub simulations. Two browser profiles passed connect, encrypted restore, replacement, renewal and disconnect. No physical iOS hardware or real user tokens tested.
 
 Next package both HTML files, update documentation with the two account paths, verify final artifacts and GitHub refs. Keep production unchanged.
+
+## M9 - review packaging
+Root index.html and standalone/ANTHOS_V1.0.html now contain identical release bytes. Both packaged browser suites passed including the extra control and point light checks. Illustrated 16-page handbook rendered and checked. Next finish operator guide, README and verification notes, then verify remote hashes and branches.

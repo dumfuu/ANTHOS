@@ -57,6 +57,7 @@ body.giving #room footer{grid-column:1;grid-row:3;padding:6px 0;min-width:0}
 #publishedResult input{margin:6px 0 12px}
 
 
+#panel a:focus-visible{outline:2px solid var(--gold)}
 #authCode a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--gold)}
 #authCode code{user-select:all;font-size:22px;letter-spacing:.08em}
 #connection{color:var(--gold)}

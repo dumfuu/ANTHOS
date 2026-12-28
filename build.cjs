@@ -8,6 +8,9 @@ const bundle=parts=>parts.map(n=>'\n// ---- '+n+' ----\n'+read('src/'+n+'.js')).
 function build(dir='dist'){
  fs.mkdirSync(dir,{recursive:true});
  let html=read('src/template.html').replace('/* CSS */',()=>read('src/style.css')+'\n'+read('src/studio.css')+'\n'+read('src/occasion.css')).replace('/* JS */',()=>"'use strict';\n(()=>{\nconst thumbs="+read('src/thumbs.json')+';\n'+bundle(core.concat(app))+'\n})();');
+ const script=html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>'));
+ const digest=require('node:crypto').createHash('sha256').update(script).digest('base64');
+ html=html.replace('SCRIPT_DIGEST',digest);
  for(let file of ['index.html','ANTHOS_V1.0.html'])fs.writeFileSync(path.join(dir,file),html);
 }
 module.exports={build,bundle,core};

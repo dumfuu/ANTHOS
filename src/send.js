@@ -7,7 +7,7 @@ function sharePanel(){
  const g=design.gift;
  const base=row(box,'shareTabs');
  tabs(base,['Bouquet','Gift'],shareAsGift?'Gift':'Bouquet',name=>{shareAsGift=name==='Gift';sharePanel()});
- const apply=(fn,el)=>{change(fn,el,'gift');refresh()};
+ const apply=(fn,el)=>{if(!change(fn,el,'gift')){sharePanel();return}refresh()};
  const linkBox=node('div',box);
  const refresh=()=>{
   const u=$('url');if(!u)return;
@@ -52,7 +52,7 @@ function sharePanel(){
   if(!value){hosted='';persist('host','');refresh();return}
   try{
    const u=new URL(value);
-   if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||publisher.hasSecret(value))throw Error();
+   if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||credentialLike(value)||publisher.hasSecret(value))throw Error();
    hosted=u.href;persist('host',hosted);host.setCustomValidity('');
   }catch{hosted='';host.setCustomValidity('Enter an HTTPS address without a query or fragment.')}
   refresh();

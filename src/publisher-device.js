@@ -3,7 +3,7 @@
 const publisher=(()=>{
  const scope='anthos:publish:'+location.pathname;
  let session=null,epoch=0,dbPromise,channel,active=false;
- try{channel=new BroadcastChannel(scope);channel.onmessage=()=>{epoch++;session=null;showConnection('Connection changed in another tab. Reload to reconnect.')}}catch{}
+ try{channel=new BroadcastChannel(scope);channel.onmessage=()=>{epoch++;session=null;active=false;showConnection('Connection changed in another tab. Reload to reconnect.')}}catch{}
  function database(){
   if(!globalThis.indexedDB||!globalThis.crypto?.subtle||!isSecureContext)throw Error('Remember requires secure browser storage.');
   return dbPromise??=new Promise((ok,no)=>{
@@ -142,7 +142,7 @@ const publisher=(()=>{
      await vault('delete').catch(()=>{});persist('vault',false);s.remember=false;
     }
    }else if(local('vault',false)){await vault('delete');persist('vault',false)}
-   if(order!==epoch)return;
+   if(order!==epoch){if(s.remember&&(await read())?.id===s.id)await vault('delete');return}
    session=s;destination=s.dest;persist('destination',destination);channel?.postMessage('changed');
    reset();showConnection(s.login+' · '+(s.remember?'Remembered here':remember?'Storage unavailable, this tab only':'This tab only')+'. Repository and branch verified. Write access is confirmed on publish.');
   }catch(e){if(order===epoch){showConnection(e.message);$('authCode')?.replaceChildren()}}

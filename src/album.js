@@ -1,6 +1,7 @@
 let album=local('album',[]),editing='',onlyLoved=false;
 if(!Array.isArray(album))album=[];
 function download(name,value){
+ if(credentialLike(name)||credentialLike(JSON.stringify(value))){toast('Remove credentials before exporting.');return}
  const data=new Blob([JSON.stringify(value)],{type:'application/json;charset=utf-8'});
  const url=URL.createObjectURL(data),a=node('a',document.body);
  a.download=name.replace(/[^a-z0-9 _\-.]/gi,'_').slice(0,80)+'.anthos';a.href=url;a.click();a.remove();
@@ -24,6 +25,7 @@ function savePanel(){
  const desc=textField(panel,'Description',current?.description||'',280,null,true);
  const liked=toggle(panel,'Favourite',current?.liked,()=>{});
  function save(replace){
+  if(credentialLike(name.value)||credentialLike(desc.value)){toast('Remove credentials before saving.');return}
   const now=Date.now(),entry={uid:replace?current.uid:uniqueID(),name:name.value.trim()||'Untitled bouquet',description:desc.value,liked:liked.checked,created:replace?current.created:now,edited:now,photo:photo(),design:copy(design)};
   if(!writeAlbum([entry,...album.filter(x=>x.uid!==entry.uid)]))return;
   editing=entry.uid;hidePanel();toast('Saved to My bouquets');

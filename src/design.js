@@ -23,7 +23,8 @@ const options={backdrop:['Starfield','Dark','Gradient','Custom'],effect:['Classi
 const isHex=s=>typeof s==='string'&&/^[0-9a-f]{6}$/i.test(s);
 const whole=(a,b)=>v=>Number.isInteger(v)&&v>=a&&v<=b;
 const one=list=>v=>list.includes(v);
-const string=n=>s=>typeof s==='string'&&s.length<=n&&!/[\x00-\x08\x0b-\x1f\x7f]/.test(s);
+const credentialLike=value=>/(?:github_pat_|gh[pousr]_)[a-zA-Z0-9_]{12,}/.test(value);
+const string=n=>s=>typeof s==='string'&&!credentialLike(s)&&s.length<=n&&!/[\x00-\x08\x0b-\x1f\x7f]/.test(s);
 const bool=v=>typeof v==='boolean',seedTest=whole(0,4294967295);
 const limits=o=>Object.fromEntries(Object.entries(o).map(([k,[a,b]])=>[k,whole(a,b)]));
 const lightSchema={...limits(lightRanges),mode:one(skyModes),color:isHex};

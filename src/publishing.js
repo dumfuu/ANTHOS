@@ -4,13 +4,13 @@ let destination={...dataDefault,...local('destination',{})},hosted=local('host',
 let published=local('published',[]);
 if(!Array.isArray(published))published=[];
 function repository(v){
- if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(v.owner)||!/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,99}$/.test(v.repo)||!/^[-a-zA-Z0-9_][a-zA-Z0-9._\/-]{0,127}$/.test(v.branch)||v.branch.includes('..')||v.branch.includes('//')||v.branch.endsWith('/')||/^anthos(?:\.git)?$/i.test(v.repo))
+ if([v.owner,v.repo,v.branch].some(s=>typeof s!=='string'||credentialLike(s))||!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(v.owner)||!/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,99}$/.test(v.repo)||!/^[-a-zA-Z0-9_][a-zA-Z0-9._\/-]{0,127}$/.test(v.branch)||v.branch.includes('..')||v.branch.includes('//')||v.branch.endsWith('/')||/^anthos(?:\.git)?$/i.test(v.repo))
   throw Error('Choose a separate bouquet data repository and a valid branch.');
  return {owner:v.owner,repo:v.repo,branch:v.branch};
 }
 function baseURL(){
  const u=new URL(hosted||location.href);
- if(!['https:','http:'].includes(u.protocol)||u.username||u.password||(hosted&&u.protocol!=='https:'))throw Error('Enter the HTTPS address of a V1.0 site.');
+ if(credentialLike(u.href)||!['https:','http:'].includes(u.protocol)||u.username||u.password||(hosted&&u.protocol!=='https:'))throw Error('Enter the HTTPS address of a V1.0 site.');
  u.search=u.hash='';return u;
 }
 const validID=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{16}$/.test(id);

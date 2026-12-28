@@ -1,0 +1,28 @@
+const {resolve}=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+(async()=>{const b=await require('./browser.cjs')();try{
+ const p=await b.newPage({viewport:{width:1360,height:830},reducedMotion:'reduce'});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const click=s=>p.locator(s).first().click();
+ const value=async(s,x)=>p.locator(s).first().evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))},x);
+ p.setDefaultTimeout(5000);
+ await p.goto(pathToFileURL(resolve('dist/index.html')).href);
+ await p.fill('#find','Peruvian');assert.equal(await p.locator('.tile').count(),1);
+ await click('.tile .fave');await p.fill('#find','');await click('#filter');await click('#criteria input[type=checkbox]');assert.equal(await p.locator('.tile').count(),1);
+ await click('button:text("Clear filters")');await click('#filter');await click('#welcome [data-starter="0"]');
+ await click('#editor .pieceName');await p.selectOption('#editor select','Perimeter');await value('[data-control=spacing]','130');
+ await click('#editor button:text("Use global settings")');assert.equal(await p.inputValue('[data-control=spacing]'),'100');
+ await click('.return');await click('[aria-label="Edit Tissue paper"]');
+ await click('[aria-label=Duplicate]');await click('[aria-label="Shuffle layer"]');
+ await click('#editor input[type=checkbox]');await p.fill('[aria-label="Interior HEX"]','#1a2233');
+ await click('.return');await click('[aria-label="Move outward"]');await click('[aria-label="Shuffle all layers"]');
+ await click('[aria-label="Edit Wide satin"]');await value('[data-control=loops]','5');
+ await click('#types button:text("Accessories")');await click('[data-asset=TM]');await click('#add');
+ await click('[aria-label="Edit Mini lantern"]');await p.fill('[aria-label="Lantern light HEX"]','#159fc7');await value('[data-control=length]','77');
+ await click('#send');const frag=await p.inputValue('#url');assert(frag.startsWith('#s='));
+ await p.goto('about:blank');await p.goto(pathToFileURL(resolve('dist/index.html')).href+frag);await click('[aria-label="Edit Mini lantern"]');
+ assert.equal(await p.inputValue('[aria-label="Lantern light HEX"]'),'#159FC7');assert.equal(await p.inputValue('[data-control=length]'),'77');
+ await click('.return');await click('[aria-label="Edit Wide satin"]');assert.equal(await p.inputValue('[data-control=loops]'),'5');
+ await click('.return');assert.equal(await p.locator('.piece.muted').count(),1);
+ await p.click('#full');await p.waitForSelector('body.focus');await p.click('#full');
+ await p.waitForTimeout(200);assert.deepEqual(errors,[]);console.log('Filter, favourite, placement, reset, wrapping, lantern and link round trip passed');
+}finally{await b.close()}})();
