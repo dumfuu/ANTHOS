@@ -57,12 +57,12 @@ function change(fn,el=null,kind='shape'){
 }
 function historyStep(src,dest){
  if(!src.length||giving)return;
- dest.push(design);design=src.pop();dragTarget=null;clearFragment();
+ editing="";dest.push(design);design=src.pop();dragTarget=null;clearFragment();
  updateTools();switchEditor(section);renderNow();errorText('');
 }
-function loadDesign(d,record=true){
+function loadDesign(d,record=true,uid=""){
  validate(d);if(record)push(copy(design));
- design=copy(d);giving=false;closedBox=false;
+ editing=uid;design=copy(d);giving=false;closedBox=false;
  if(record)clearFragment();
  mode();switchEditor('Stems');updateTools();reset();renderNow(true);
  drawer('');errorText('');hidePanel();

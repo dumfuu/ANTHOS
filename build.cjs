@@ -2,8 +2,8 @@
 const fs=require('node:fs'),path=require('node:path');
 process.chdir(__dirname);
 const read=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
-const core='catalogue grammar math mesh petals flowers foliage arrange paper ornaments compose register florist garden fronds design arrangement materials jewellery illumination collections'.split(' ');
-const app='renderer settings camera sharing gift interface widgets library inspector studio main'.split(' ');
+const core='catalogue grammar math mesh petals flowers foliage arrange paper ornaments compose register florist garden fronds design arrangement materials jewellery illumination collections serialization'.split(' ');
+const app='renderer settings camera sharing gift interface widgets library inspector studio album main'.split(' ');
 const bundle=parts=>parts.map(n=>'\n// ---- '+n+' ----\n'+read('src/'+n+'.js')).join('\n');
 function build(dir='dist'){
  fs.mkdirSync(dir,{recursive:true});

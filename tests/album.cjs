@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+(async()=>{const browser=await require('./browser.cjs')();
+try{
+ const p=await browser.newPage({reducedMotion:'reduce'}),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);
+ const click=s=>p.locator(s).first().click();
+ const download=async selector=>{const [f]=await Promise.all([p.waitForEvent('download'),click(selector)]);return fs.readFileSync(await f.path())};
+ const upload=async buffer=>{await p.locator('#album input[type=file]').setInputFiles({name:'backup.anthos',mimeType:'application/json',buffer})};
+ await p.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+ await click('[data-starter="0"]');await click('#save');
+ await p.fill('#saveForm input[type=text]','Tea <b>rose</b>');await click('#saveForm input[type=checkbox]');
+ await click('#saveForm button.primary');await p.reload();
+ assert(await p.isVisible('#welcome'));await click('[data-pane=album]');await p.waitForSelector('.saved');
+ assert.equal(await p.textContent('.saved h2'),'Tea <b>rose</b>');assert(await p.isVisible('.saved .loved'));
+ const backup=await download('#album button:text("Back up all")');
+ assert(JSON.parse(backup).items[0].photo.length>1000);
+ const entry=await download('.saved button:text("Export")');
+ await upload(entry);await p.waitForSelector('.saved:nth-of-type(2)');
+ await upload(backup);await p.waitForSelector('.saved:nth-of-type(3)');
+ await click('[aria-label="Duplicate bouquet"]');assert.equal(await p.locator('.saved').count(),4);
+ p.on('dialog',d=>d.accept());await click('[aria-label="Delete bouquet"]');
+ assert.equal(await p.locator('.saved').count(),3);
+ await click('.saved button:text("Edit")');await click('#save');await click('#saveForm button.primary');
+ await click('[data-pane=album]');assert.equal(await p.locator('.saved').count(),3);
+ assert.deepEqual(errors,[]);console.log('Album persistence, favourites, backups, imports, updates and duplication passed');
+}finally{await browser.close()}})();
