@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ANTHOS · A digital florist</title>
+<link rel="icon" href="data:,">
+<style>/* CSS */</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="room">
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><g id="mark"></g><circle cx="22" cy="22" r="2.5" fill="currentColor"/></svg>ANTHOS</div>
+ <nav id="nav">
+  <button data-icon="book" data-pane="index" aria-label="Catalogue" title="Catalogue"></button>
+  <button data-icon="share" data-pane="share" aria-label="Share" title="Share"></button>
+  <button data-icon="tune" data-pane="settings" aria-label="Settings" title="Settings"></button>
+ </nav>
+ <button id="edit" class="text" hidden>Open studio</button>
+</header>
+<section id="stage" aria-label="Bouquet viewer">
+ <canvas id="canvas" tabindex="0" aria-label="3D bouquet. Drag to turn and tilt, pinch or scroll to zoom."></canvas>
+ <button id="unwrap" hidden><span>Tap to open</span></button>
+ <div id="controls">
+  <button id="pause" data-icon="pause" aria-label="Pause rotation" title="Pause rotation"></button>
+  <button id="reset" data-icon="reset" aria-label="Reset camera" title="Reset camera"></button>
+ </div>
+ <button id="skip" class="text" hidden>Skip</button>
+ <p id="failure" role="alert" hidden></p>
+</section>
+<footer>
+ <div id="caption"><span id="piece" dir="auto"></span></div>
+ <form id="composer" autocomplete="off" novalidate>
+  <label for="code" class="sr">Bouquet code</label>
+  <button type="button" id="shuffle" title="Try another bouquet" aria-label="Try another bouquet" data-icon="dice"></button>
+  <input id="code" spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="go" placeholder="Enter a bouquet code" aria-describedby="error">
+  <button type="submit" class="primary" id="generate"><span>Generate</span><i data-icon="spark"></i></button>
+ </form>
+ <div id="under"><span id="hint">Drag to rotate<span> · </span>Scroll to zoom</span><span id="error" role="alert"></span></div>
+</footer>
+</main>
+<div id="shade" hidden></div>
+<aside id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="heading">
+ <div class="panelTop"><h1 id="heading"></h1><button data-icon="close" id="close" aria-label="Close"></button></div>
+ <div id="index" hidden>
+  <input type="search" id="search" placeholder="Search names, colors or codes" aria-label="Search catalogue" autocomplete="off" autocorrect="off">
+  <div id="tabs"></div>
+  <div id="results"></div>
+ </div>
+ <div id="settings" hidden>
+  <section>
+   <label>Automatic rotation<input type="checkbox" id="auto"></label>
+   <label>Rotation speed<input type="range" id="speed" min=".025" max=".32" step=".005"></label>
+   <label>Bloom animation<input type="checkbox" id="animate"></label>
+   <label>Star twinkling<input type="checkbox" id="twinkle"></label>
+  </section>
+  <section>
+   <label>Graphics quality<select id="quality"><option value="auto">Adaptive</option><option value="high">High</option><option value="mid">Balanced</option><option value="low">Economy</option></select></label>
+   <label>Pixelation<input type="checkbox" id="pixel"></label>
+   <label>Pixel size<select id="level"><option value="1">Subtle</option><option value="2">Moderate</option><option value="3">Strong</option></select></label>
+  </section>
+  <button id="home" class="wide">Reset camera</button>
+  <p>Drag to rotate or tilt. Pinch or scroll to zoom. Double-tap the bouquet to reset the view.</p>
+  <small>ANTHOS &nbsp; / &nbsp; V0.1</small>
+ </div>
+ <div id="share" hidden>
+  <p>Send a code to someone with ANTHOS, or share a link to your hosted copy.</p>
+  <label for="note">Personal note <small id="left"></small></label>
+  <textarea id="note" rows="3" dir="auto" placeholder="Write something for them…"></textarea>
+  <label>Open as a gift<input type="checkbox" id="gift"></label>
+  <button class="wide" id="preview">Preview gift</button>
+  <div id="local">
+   <p>This copy is on your device. For a link that works elsewhere, enter the HTTPS address where you hosted this file.</p>
+   <input type="url" id="host" placeholder="https://your-site.example/anthos/" aria-label="Hosted address">
+  </div>
+  <label for="out">Bouquet code</label>
+  <textarea rows="2" readonly id="out"></textarea>
+  <button class="wide" id="copyCode">Copy code</button>
+  <label for="url">Sharing link</label>
+  <input readonly id="url">
+  <button class="wide primary" id="copyLink">Copy link</button>
+  <p id="shareError" role="alert"></p>
+  <p>Notes are readable by anyone with the code or link. Previewing a gift keeps the note with this bouquet.</p>
+ </div>
+</aside>
+<div id="toast" hidden role="status"></div>
+<noscript>Enable JavaScript and open the HTML in a browser to use ANTHOS.</noscript>
+<script>/* JS */</script>
+</body>
+</html>
