@@ -27,7 +27,7 @@ function arrange(d){
    let dist=0;
    for(let k=0;k<i;k++){
     const p=heads[k],l=u*p.x+v*p.z;
-    const gap=(h.s+p.s)*(natural?.841:.783)*(h.j===p.j?h.opts.spacing:(o.spacing??100)/100);
+    const gap=(h.s+p.s)*(natural?.802:.732)*(h.j===p.j?h.opts.spacing:(o.spacing??100)/100);
     const disc=gap*gap-(p.x*p.x+p.z*p.z-l*l);
     if(disc>0)dist=max(dist,l+sqrt(disc));
    }
@@ -60,11 +60,11 @@ function arrange(d){
   }
   const u=Math.hypot(x,z)/max(.1,reach-.5*h.s);
   const a=h.a=n===1?PI/2:Math.atan2(z,x);
-  const tilt=clamp((n===1?(spire?.271:.652):(.155+.842*u+r(-.243,.243)*t)*(spire?.59:1))*v.tilt,0,1.44);
+  const tilt=clamp((n===1?(spire?.271:.652):(.165+.959*u+r(-.243,.243)*t)*(spire?.59:1))*v.tilt,0,1.44);
   const dir=h.dir=ring(a+r(-.51,.51)*t,sin(tilt),cos(tilt));
-  const y=height*v.height-reach*.32*u*u-(cascade?z*.391:0)+v.variation*r(-1,1)*(natural?1.19:.49)*(.43+t);
+  const y=height*v.height-reach*.385*u*u-(cascade?z*.391:0)+v.variation*r(-1,1)*(natural?1.19:.49)*(.43+t);
   h.s*=1+r(-.14,.14)*t;h.p=plus([x,max(.28,y),z],dir,-h.s*(spire?.222:.334));
-  h.spin*=.21+t;h.leaves=n<13?2:n<24?1:r()<.54?1:0;
+  h.spin*=.21+t;h.leaves=n<23?2:n<49?1:r()<.65?1:0;
  }
  greens.forEach((h,i)=>{
   const r=random(h.key),v=h.opts,t=v.randomness;
