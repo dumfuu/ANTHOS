@@ -62,7 +62,7 @@ function historyStep(src,dest){
 }
 function loadDesign(d,record=true,uid=""){
  validate(d);if(record)push(copy(design));
- editing=uid;design=copy(d);giving=false;closedBox=false;
+ stopReveal();atmosphere(null);previewing=false;editing=uid;design=copy(d);giving=false;closedBox=false;
  if(record)clearFragment();
  mode();switchEditor('Stems');updateTools();reset();renderNow(true);
  drawer('');errorText('');hidePanel();

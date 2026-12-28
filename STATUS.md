@@ -1,12 +1,9 @@
-# V1.0 · M5 creator on develop
+# ANTHOS V1.0 · M7 sharing on develop
 
-Production main and release/v0.1 unchanged. See [plan](docs/ANTHOS_V1.0_Planning.md). Run node build.cjs into dist. Root and standalone HTML still V0.1 pending final packaging.
+main and release/v0.1 frozen. Build with node build.cjs. Root HTML remains V0.1 until packaging. See [plan](docs/ANTHOS_V1.0_Planning.md).
 
-- Restored modular V0.1. V1 adds 50 flowers, 22 foliage, 13 papers and 16 accessories. Design schema, independent seeds, six placement modes, cache, layered paper, lanterns, emissive materials and four local lights. Source in src, with separate legacy parser and renderer path.
-- The new studio, library, inspector and widgets drive generation and history. Six rendered examples, two mobile drawers and settings-only V0.1 entry. Use tests/render.cjs --thumbnails to regenerate the offline atlas after model edits.
-- Node tests/core, flora, design and finishes (.cjs) passed. Chromium tests/ui.cjs verified HEX, groups, undo, wrapping, lighting and mobile layouts. Fixed compressed library rows after screenshot review. Physical iOS untested.
+- Restored V0.1 modules, isolated legacy parser / layout, V1 seeds and overrides, 50 flowers, 22 foliage, 13 materials, five layers, 16 accessories, light rigs, point-lit lanterns. UI, drawers, history, album, favourites, backups, gift options, reveal, long link codec and publishing connected.
+- Public data repo dumfuu/ANTHOS-Bouquets now available. Sample on v1-preview only. Its anonymous Contents response matched the model and played in the app via a replay. Token stays in memory. Actual app credential writes not attempted. Mock PUT, revision, DELETE, 403, no-token read passed.
+- Node tests/core, flora, design, finishes, codec. Chromium tests/ui, album and sharing passed. Desktop and mobile screenshots reviewed. Real iOS/Safari and live site still untested.
 
-Next implement albumPanel/savePanel, sharePanel, retrieve and enhanced gift preview. Those buttons are pending. Data repository dumfuu/ANTHOS-Bouquets returned 404. Integrate backups, validate untrusted content, test full flow and package both releases plus handbook.
-
-## M6 - offline persistence
-Implemented album.js and serialization.js, both save variants, favourites, individual and complete .anthos import/export, bounded portable compression. Chromium tests/album.cjs and Node tests/codec.cjs passed including Unicode and 150 groups. Album and Save now work. Next wire sharePanel/gifts and Contents API, retest and package.
+Next stress-test the full UI, fix remaining rendering, import and responsive edge cases, write handbook and package both identical V1 HTML files. No production deployment.

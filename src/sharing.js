@@ -16,29 +16,3 @@ async function copyText(value){
  if(ok)toast('Copied');else window.prompt('Select and copy this text',value);
 }
 const fromDisk=location.protocol==='file:';
-function sharing(){
- const note=$('note').value.trim(),base=live.code.split('|')[0];
- $('left').textContent=[...note].length+' / 160';
- $('shareError').textContent='';$('url').value='';$('out').value='';
- $('copyLink').disabled=$('copyCode').disabled=$('preview').disabled=true;
- try{
-  const spec=parse(base+(note?'|'+note:''));
-  $('out').value=spec.code;$('copyCode').disabled=$('preview').disabled=false;
-  let baseURL=location.href.split('#')[0];
-  if(fromDisk){
-   baseURL=$('host').value.trim();if(!baseURL)return spec;
-   let u;try{u=new URL(baseURL)}catch{}
-   if(!u||u.protocol!=='https:'||u.username||u.password){$('shareError').textContent='Use the full HTTPS address of your hosted app.';return spec}
-  }
-  $('url').value=encodeLink(spec,$('gift').checked,baseURL);$('copyLink').disabled=false;
-  return spec;
- }catch(err){$('shareError').textContent=err.message}
-}
-function installSharing(){
- $('local').hidden=!fromDisk;
- for(let id of ['gift','host','note'])$(id).oninput=sharing;
- $('copyCode').onclick=()=>copyText($('out').value);
- $('copyLink').onclick=()=>copyText($('url').value);
- $('preview').onclick=()=>{let spec=sharing();if(spec){hidePanel();present(spec,true)}};
- for(let id of ['out','url'])$(id).onclick=()=>$(id).select();
-}

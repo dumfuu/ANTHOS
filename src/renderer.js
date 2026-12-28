@@ -2,13 +2,13 @@
 // The shadow buffer uses RG color packing so WebGL 1 needs no optional extensions.
 const vsSource=[
 'attribute vec3 pos,origin; attribute vec4 normal,color; attribute float start;',
-'uniform vec4 camera,scale; uniform vec3 scene; uniform float time,shadowPass;',
+'uniform vec4 camera,scale; uniform vec3 scene; uniform float time,shadowPass,lift;',
 'varying vec4 paint; varying vec3 vLight, world; uniform vec3 keyColor, keyAxis; uniform float ambient;',
 'vec3 lightSpace(vec3 p){p.y-=scene.x;return vec3(dot(p,vec3(.8,0.,.6)),dot(p,vec3(.51,.527,-.68)),dot(p,vec3(.316,-.85,-.421)))*scene.y;}',
 'vec3 view(vec3 p){float z=p.z*camera.x-p.x*camera.y;return vec3(p.x*camera.x+p.z*camera.y,p.y*camera.z-z*camera.w,p.y*camera.w+z*camera.z);}',
 'void main(){',
 ' float t=smoothstep(0.,1.,(time-start)/(normal.w<0.||normal.w>.63?.27:max(.01,normal.w)));',
-' vec3 p=mix(origin,pos,t); vLight=lightSpace(p);world=p;',
+' vec3 p=mix(origin,pos,t); if(normal.w>.91){p.y+=lift*(4.+p.x*.66);p.x-=lift*.63;}vLight=lightSpace(p);world=p;',
 ' if(shadowPass>.5){gl_Position=vec4(vLight,1.);paint=vec4(1.);return;}',
 ' vec3 n=view(normal.xyz);if(n.z<0.)n=-n;',
 ' vec3 v=view(p-vec3(0.,scene.x,0.));',
@@ -18,7 +18,7 @@ const vsSource=[
 ' vec3 shade=(vec3(.69,.66,.75)+cool*vec3(.13,.17,.24)+.085*n.y)*ambient+key*keyColor*vec3(.56,.55,.43);',
 ' vec3 rgb=color.rgb*shade+ambient*rim*vec3(.093,.061,.121)+vec3(.016,.007,.012);',
 ' rgb+=ambient*vec3(.112,.076,.044)*pow(max(0.,dot(n,vec3(-.39,.63,.67))),9.)+color.rgb*.035; rgb=mix(vec3(dot(rgb,vec3(.24,.58,.18))),rgb,1.105); ',
-' if(normal.w>.65){float shine=pow(max(0.,dot(n,normalize(keyAxis+vec3(0.,0.,1.)))),normal.w>.77?24.:6.);rgb+=keyColor*(normal.w>.77?.84:.34)*shine*mix(color.rgb,vec3(1.),.48);}',
+' if(normal.w>.65&&normal.w<.91){float shine=pow(max(0.,dot(n,normalize(keyAxis+vec3(0.,0.,1.)))),normal.w>.77?24.:6.);rgb+=keyColor*(normal.w>.77?.84:.34)*shine*mix(color.rgb,vec3(1.),.48);}',
 ' if(normal.w<0.)rgb=color.rgb*(1.05-normal.w*.85);paint=vec4(rgb,color.a);',
 '}'].join('\n');
 const fsSource=[
@@ -44,7 +44,7 @@ function renderer(canvas){
  }
  G.linkProgram(program);if(!G.getProgramParameter(program,G.LINK_STATUS))throw Error(G.getProgramInfoLog(program));
  G.useProgram(program);
- const u={};for(let name of 'shadowPass scale scene time camera depth soft texel keyColor keyAxis ambient lamps[0] energy[0] lampCount'.split(' '))u[name]=G.getUniformLocation(program,name);
+ const u={};for(let name of 'shadowPass lift scale scene time camera depth soft texel keyColor keyAxis ambient lamps[0] energy[0] lampCount'.split(' '))u[name]=G.getUniformLocation(program,name);
  const halos=haloPass(G,program),buf=G.createBuffer();
  function attributes(){G.bindBuffer(G.ARRAY_BUFFER,buf);
  for(let [key,n,t,offset] of [['pos',3,G.FLOAT,0],['origin',3,G.FLOAT,12],['start',1,G.FLOAT,24],['normal',4,G.BYTE,28],['color',4,G.UNSIGNED_BYTE,32]]){
@@ -105,5 +105,5 @@ function renderer(canvas){
   }
   if(time>.92)halos(data.glows,yaw,pitch,data.center,factor,(top+bot)/2+(top-bot)*.456*max(0,1-1/zoom)*a,.98/Math.hypot(data.span,(data.hi-data.lo)*.5),w,h,lighting.bloom/100,performance.now()/1000);
  }
- return {upload,draw,light,clear(){data=null;G.bufferData(G.ARRAY_BUFFER,0,G.STATIC_DRAW)},gl,get data(){return data}};
+ return {upload,draw,light,lift(t){G.uniform1f(u.lift,t)},clear(){attributes();data=null;G.bufferData(G.ARRAY_BUFFER,0,G.STATIC_DRAW)},gl,get data(){return data}};
 }

@@ -83,13 +83,21 @@ function accessories(m,p,q,plan){
   }
  }
 }
-function boxModel(){
- const m=new Mesh(1),c=[145,48,70],silk=[247,194,118],f=frame(O);
+function boxModel(g={}){
+ const m=new Mesh(1),c=col(g.paper||"913046"),silk=col(g.silk||"f7c276"),f=frame(O);
  brick(m,f,1.01,.74,.89,c);
- brick(m,frame([0,.78,0]),1.066,.184,.944,[184,62,80]);
+ if(g.box==='Pinstripe')for(let j=-8;j<=8;j++)brick(m,frame([j*.108,0,.896]),.009,.73,.006,mix(c,silk,.47));
+ if(g.box==='Constellation')for(let j=0;j<42;j++){
+  const p=[m.r(-.99,.99),m.r(-.683,.62),.899],s=m.r(.011,.046);
+  gem(m,p,X,s*.24,s*1.45,silk,4);gem(m,p,Y,s*.26,s*1.77,silk,4);
+ }
+ m.dur=.963;
+ brick(m,frame([0,.78,0]),1.066,.184,.944,mix(c,ivory,.142));
  brick(m,frame([0,.608,0]),1.074,.022,.952,silk);
+ m.dur=.28;
  brick(m,frame([0,.109,0]),.143,.86,.947,silk);
  brick(m,frame([0,.107,0]),1.073,.87,.142,silk);
+ m.dur=.963;
  for(let k of [-1,1]){
   const path=sample(19,t=>[k*.8*sin(PI*t),.992+.578*sin(PI*t)*(.78+.27*cos(PI*t)),.258*sin(T*t)]);
   satin(m,path,silk,t=>unit([.064,cos(PI*t),sin(PI*t)]),t=>.092+.063*sin(t*PI));
