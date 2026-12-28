@@ -1,9 +1,9 @@
-# V1.0 · M4 rendering complete on develop
+# V1.0 · M5 creator on develop
 
-Production main and release/v0.1 unchanged. See [plan](docs/ANTHOS_V1.0_Planning.md). Run node build.cjs into dist. Root and standalone HTML still represent V0.1 pending packaging.
+Production main and release/v0.1 unchanged. See [plan](docs/ANTHOS_V1.0_Planning.md). Run node build.cjs into dist. Root and standalone HTML still V0.1 pending final packaging.
 
-- Restored reproducible modular V0.1. V1 registry has 50 flowers, 22 foliage, 13 papers and 16 grip accessories. New design schema, independent seeds, placement and stem cache in design.js / arrangement.js. Legacy recipes remain on the old render path.
-- materials, jewellery, illumination and renderer implement five layered wraps, adjustable accessories, emissive faces, depth-tested glows and up to four point lights. Six reference designs in collections. Atlas generated from actual meshes with tests/render.cjs --thumbnails.
-- Node tests/core, flora, design and finishes (.cjs) cover regression, 314 variants, deterministic layouts, 150 stems and material combinations. Chromium plates and studio examples rendered. Physical iOS and GitHub publishing untested.
+- Restored modular V0.1. V1 adds 50 flowers, 22 foliage, 13 papers and 16 accessories. Design schema, independent seeds, six placement modes, cache, layered paper, lanterns, emissive materials and four local lights. Source in src, with separate legacy parser and renderer path.
+- The new studio, library, inspector and widgets drive generation and history. Six rendered examples, two mobile drawers and settings-only V0.1 entry. Use tests/render.cjs --thumbnails to regenerate the offline atlas after model edits.
+- Node tests/core, flora, design and finishes (.cjs) passed. Chromium tests/ui.cjs verified HEX, groups, undo, wrapping, lighting and mobile layouts. Fixed compressed library rows after screenshot review. Physical iOS untested.
 
-Next wire a responsive creator to designMesh, add history, save/backup, sharing, lighting and gift controls. Verify actual UI before packaging and writing handbook.
+Next implement albumPanel/savePanel, sharePanel, retrieve and enhanced gift preview. Those buttons are pending. Data repository dumfuu/ANTHOS-Bouquets returned 404. Integrate backups, validate untrusted content, test full flow and package both releases plus handbook.

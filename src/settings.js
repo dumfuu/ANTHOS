@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),canvas=$('canvas'),root=document.body;
 const motion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pref={auto:!motion,speed:.092,animate:!motion,quality:'auto',pixel:false,level:'1',twinkle:!motion};
+const pref={legacy:false,auto:!motion,speed:.092,animate:!motion,quality:'auto',pixel:false,level:'1',twinkle:!motion};
 try{
  const saved=JSON.parse(localStorage.getItem('anthos.1')||'{}');
  for(const key in pref)if(typeof pref[key]===typeof saved[key])pref[key]=saved[key];
@@ -19,6 +19,7 @@ function configure(){
  for(let key in pref){
   const el=$(key);if(typeof pref[key]==='boolean')el.checked=pref[key];else el.value=pref[key];
  }
+ legacyMode();
  $('speed').disabled=!pref.auto;$('level').disabled=!pref.pixel;$('sky').classList.toggle('lit',pref.twinkle);
  let b=$('pause');icon(b,pref.auto?'pause':'play');b.title=pref.auto?'Pause rotation':'Start rotation';b.setAttribute('aria-label',b.title);
  if(!pref.animate)skip();

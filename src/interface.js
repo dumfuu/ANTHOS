@@ -1,4 +1,19 @@
 const icons={
+ undo:'M9 5L3 11L9 17M3 11H14Q21 11 21 19',
+ redo:'M15 5L21 11L15 17M21 11H10Q3 11 3 19',
+ search:'M19 10A8 8 0 1 1 3 10A8 8 0 1 1 19 10M17 16L22 21',
+ heart:'M12 21L4 13C-3 6 6 -1 12 6C18 -1 27 6 20 13Z',
+ next:'M9 5L16 12L9 19',prev:'M15 5L8 12L15 19',
+ save:'M5 3H19V21L12 16L5 21Z',
+ album:'M3 5H9L11 7H21V20H3ZM7 12H17M7 16H13',
+ new:'M4 12H20M12 4V20',minus:'M5 12H19',plus:'M5 12H19M12 5V19',
+ shuffle:'M3 6H6C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21M18 3L21 6L18 9',
+ filter:'M3 5H21M6 12H18M9 19H15',
+ full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',
+ flower:'M12 9C3 0 2 14 10 13C0 19 14 24 12 15C16 25 24 13 15 12C25 8 13 2 12 9ZM12 9C19 0 5 0 12 9Z',
+ trash:'M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17',
+ duplicate:'M8 8H21V21H8ZM16 5V3H3V16H5',
+ check:'M4 12L10 18L20 6',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',
  book:'M12 6Q8 2 2 5V20Q8 17 12 21Q16 17 22 20V5Q16 2 12 6V21',
  share:'M12 15V2M7 7L12 2 17 7M6 10H4A1 1 0 0 0 3 11V20Q3 22 5 22H19Q21 22 21 20V11A1 1 0 0 0 20 10H18',
  tune:'M3 6H7M11 6H21M3 18H6M10 18H21M3 12H14M18 12H21M11 6A2 2 0 1 1 7 6A2 2 0 1 1 11 6M18 12A2 2 0 1 1 14 12A2 2 0 1 1 18 12M10 18A2 2 0 1 1 6 18A2 2 0 1 1 10 18',
@@ -30,15 +45,18 @@ function hidePanel(){
 }
 function openPanel(name){
  prevFocus=document.activeElement;
- $('heading').textContent={index:'Catalogue',settings:'Settings',share:'Share bouquet'}[name];
- for(const k of ['index','settings','share'])$(k).hidden=k!==name;
+ $('heading').textContent={index:'V0.1 guide',settings:'Settings',share:'Share & gift',album:'My bouquets',saveForm:'Save bouquet',ideas:'Arrangements'}[name];
+ for(const k of ['index','settings','share','ideas','album','saveForm'])$(k).hidden=k!==name;
  if(name==='index'){catalogue()}
- if(name==='share'){$('note').value=live.note;$('gift').checked=!!live.note;sharing()}
+ if(name==='ideas')ideas();
+ if(name==='share')sharePanel();
+ if(name==='album')albumPanel();
+ if(name==='saveForm')savePanel();
  $('shade').hidden=$('panel').hidden=false;$('room').inert=true;$('panel').scrollTop=0;$('close').focus({preventScroll:true});
 }
 function generate(raw){
  try{
-  const spec=parse(raw);present(spec);clearFragment();$('code').blur();return true;
+  const spec=parse(raw);loadDesign(migrate(spec));clearFragment();$('code').blur();return true;
  }catch(err){errorText(err.message);return false}
 }
 const categories=['Flowers','Foliage','Paper','Accessories','Styles','Examples','Guide'];

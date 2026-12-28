@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ANTHOS · A digital florist</title>
+<title>ANTHOS · Floral studio</title>
 <link rel="icon" href="data:,">
 <style>/* CSS */</style>
 </head>
@@ -14,37 +14,62 @@
 <main id="room">
 <header>
  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><g id="mark"></g><circle cx="22" cy="22" r="2.5" fill="currentColor"/></svg>ANTHOS</div>
+ <div id="history"><button id="back" data-icon="undo" title="Undo" aria-label="Undo"></button><button id="forward" data-icon="redo" title="Redo" aria-label="Redo"></button></div>
  <nav id="nav">
-  <button data-icon="book" data-pane="index" aria-label="Catalogue" title="Catalogue"></button>
-  <button data-icon="share" data-pane="share" aria-label="Share" title="Share"></button>
+  <button data-pane="album" title="My bouquets" aria-label="My bouquets"><i data-icon="album"></i><span>My bouquets</span></button>
+  <button id="save" title="Save bouquet" aria-label="Save bouquet"><i data-icon="save"></i><span>Save</span></button>
+  <button data-pane="share" id="send" class="primary" title="Share and gift" aria-label="Share and gift"><i data-icon="share"></i><span>Share</span></button>
   <button data-icon="tune" data-pane="settings" aria-label="Settings" title="Settings"></button>
  </nav>
  <button id="edit" class="text" hidden>Open studio</button>
 </header>
+<aside id="library" class="rail" aria-label="Asset library">
+ <div class="railTop"><h2>Library</h2><button id="filter" data-icon="filter" title="Filter and sort" aria-label="Filter and sort"></button><button class="dismiss" data-icon="close" aria-label="Close library"></button></div>
+ <div id="types" class="tabs"></div>
+ <label id="query"><i data-icon="search"></i><input type="search" id="find" placeholder="Search flowers" autocomplete="off" aria-label="Search assets"></label>
+ <div id="criteria" hidden></div>
+ <div id="tiles" class="scroll"></div><div id="selection" hidden></div>
+</aside>
+<aside id="composition" class="rail" aria-label="Bouquet composition">
+ <div class="railTop"><h2>Bouquet</h2><button id="new" title="New bouquet" aria-label="New bouquet" data-icon="new"></button><button class="dismiss" data-icon="close" aria-label="Close bouquet"></button></div>
+ <div id="totals"></div><div id="sections" class="tabs"></div><div id="editor" class="scroll"></div>
+</aside>
 <section id="stage" aria-label="Bouquet viewer">
  <canvas id="canvas" tabindex="0" aria-label="3D bouquet. Drag to turn and tilt, pinch or scroll to zoom."></canvas>
+ <div id="welcome"><div id="crest" aria-hidden="true"></div>
+  <h1>Start a bouquet</h1><p>Pick a flower or open a finished arrangement.</p>
+  <button id="browse" class="primary">Browse flowers</button>
+  <div id="starters"></div><button class="text" data-pane="ideas">All arrangements <i data-icon="next"></i></button>
+ </div>
+ <div id="particles" aria-hidden="true"></div>
  <button id="unwrap" hidden><span>Tap to open</span></button>
  <div id="controls">
+  <button id="remix" data-icon="shuffle" aria-label="Shuffle bouquet" title="Shuffle bouquet"></button>
+  <button id="minus" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+  <button id="plus" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
   <button id="pause" data-icon="pause" aria-label="Pause rotation" title="Pause rotation"></button>
   <button id="reset" data-icon="reset" aria-label="Reset camera" title="Reset camera"></button>
+  <button id="full" data-icon="full" aria-label="Full screen" title="Full screen"></button>
  </div>
  <button id="skip" class="text" hidden>Skip</button>
  <p id="failure" role="alert" hidden></p>
 </section>
+<div id="dock"><button id="showLibrary"><i data-icon="new"></i>Library</button><button id="showComposition"><i data-icon="flower"></i><span id="dockCount">Bouquet</span></button></div>
 <footer>
- <div id="caption"><span id="piece" dir="auto"></span></div>
- <form id="composer" autocomplete="off" novalidate>
+ <div id="caption" hidden><span id="piece" dir="auto"></span></div>
+ <form hidden id="composer" autocomplete="off" novalidate>
   <label for="code" class="sr">Bouquet code</label>
   <button type="button" id="shuffle" title="Try another bouquet" aria-label="Try another bouquet" data-icon="dice"></button>
   <input id="code" spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="go" placeholder="Enter a bouquet code" aria-describedby="error">
   <button type="submit" class="primary" id="generate"><span>Generate</span><i data-icon="spark"></i></button>
  </form>
- <div id="under"><span id="hint">Drag to rotate<span> · </span>Scroll to zoom</span><span id="error" role="alert"></span></div>
+ <div id="under" hidden><span id="hint">Drag to rotate<span> · </span>Scroll to zoom</span><span id="error" role="alert"></span></div>
 </footer>
 </main>
 <div id="shade" hidden></div>
 <aside id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="heading">
  <div class="panelTop"><h1 id="heading"></h1><button data-icon="close" id="close" aria-label="Close"></button></div>
+ <div id="album" hidden></div><div id="saveForm" hidden></div><div id="ideas" hidden></div>
  <div id="index" hidden>
   <input type="search" id="search" placeholder="Search names, colors or codes" aria-label="Search catalogue" autocomplete="off" autocorrect="off">
   <div id="tabs"></div>
@@ -62,9 +87,12 @@
    <label>Pixelation<input type="checkbox" id="pixel"></label>
    <label>Pixel size<select id="level"><option value="1">Subtle</option><option value="2">Moderate</option><option value="3">Strong</option></select></label>
   </section>
+  <section><label>Legacy code entry<input type="checkbox" id="legacy"></label>
+  <button class="wide" id="codes">V0.1 guide and examples</button></section>
+  <details id="github"><summary>GitHub publishing</summary><div id="config"></div></details>
   <button id="home" class="wide">Reset camera</button>
   <p>Drag to rotate or tilt. Pinch or scroll to zoom. Double-tap the bouquet to reset the view.</p>
-  <small>ANTHOS &nbsp; / &nbsp; V0.1</small>
+  <small>ANTHOS &nbsp; / &nbsp; V1.0</small>
  </div>
  <div id="share" hidden>
   <p>Send a code to someone with ANTHOS, or share a link to your hosted copy.</p>

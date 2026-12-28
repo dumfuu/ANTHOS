@@ -1,6 +1,7 @@
+let lastGlow=0;
 const pointers=new Map();
 function reset(){
- angle=closedBox?-.39:(live&&live.code.split('|')[0]===examples[0][1]?3.98:0);pitch=closedBox?.292:angle===3.98?.534:.409;zoom=1;
+ angle=closedBox?-.39:(live&&live.code.split('|')[0]===examples[0][1]?3.98:0);pitch=closedBox?.292:angle===3.98?.534:design.legacy?.409:.544;zoom=1;
  release=performance.now()+900;dirty=true;
 }
 function skip(){birth=-9999;dirty=true;$('skip').hidden=true}
@@ -50,8 +51,9 @@ function tick(now){
    if(!motion){angle=-.38+.139*sin(now*.0009);dirty=true}
   }else if(rotating){angle=(angle+dt*pref.speed*clamp((now-release)/740))%T;dirty=true}
   if(!active&&!$('skip').hidden){$('skip').hidden=true;dirty=true}
+  if(!motion&&gpu.data?.glows.some(a=>a.mode&&a.mode!=='Steady')&&now-lastGlow>40){dirty=true;lastGlow=now}
   if(dirty||active){
-   gpu.draw(angle,pitch,zoom,active?max(.0001,t):2,pref.quality!=='low'&&scaleAuto>.58,closedBox?.525:.917);
+   gpu.draw(angle,pitch,zoom,active?max(.0001,t):2,pref.quality!=='low'&&scaleAuto>.58,closedBox?.555:.9);
    dirty=false;
    if(pref.quality==='auto'&&!pref.pixel&&elapsed<180&&!active){
     slow=clamp(slow+(elapsed>25?1:-.38),0,39);

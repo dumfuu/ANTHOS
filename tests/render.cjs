@@ -17,6 +17,9 @@ const fs=require('node:fs'),{bundle,core}=require('../build.cjs');
  for(let j=0;j<6;j++){
   let d=collection(j);
   gpu.light(lightFor(d));gpu.upload(designMesh(d));gpu.draw(0,.567,1,2,1,.922);
+  if(save){
+   const tiny=document.createElement('canvas');tiny.width=272;tiny.height=340;tiny.getContext('2d').drawImage(cv,0,0,272,340);atlas['demo'+j]=tiny.toDataURL('image/webp',.87);
+  }
   const a=document.createElement('img');a.src=cv.toDataURL();document.body.append(a);
   if(gpu.gl.getError())throw Error('Studio render '+j);
  }
