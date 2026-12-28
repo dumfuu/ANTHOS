@@ -8,7 +8,6 @@ function legacyMode(){
 }
 function updateTools(){
  const empty=!hasDesign();
- $('welcome').hidden=!empty||giving;
  $('controls').hidden=empty||closedBox;
  $('remix').hidden=giving||!design.groups.length;
  $('history').hidden=giving;
@@ -85,10 +84,11 @@ function focusView(){
  }else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  resize();
 }
-function ideas(){
- const box=$('ideas');box.replaceChildren();
- for(let i=0;i<titles.length;i++)starter(box,i);
+function ideas(box=$('ideas'),query=''){
+ box.replaceChildren();
+ for(let i=0;i<titles.length;i++)if(titles[i].toLowerCase().includes(query))starter(box,i);
  for(const [name,code] of examples){
+  if(!name.toLowerCase().includes(query))continue;
   const item=btn(box,'wide',name,()=>generate(code));item.title=code;
  }
 }
@@ -97,9 +97,6 @@ function starter(box,i){
  thumb(b,'demo'+i);node('span',b,'',titles[i]);
 }
 function installStudio(){
- const crest=$('mark').parentNode.cloneNode(true);crest.firstElementChild.removeAttribute('id');$('crest').append(crest);
- for(let i of [0,3,4])starter($('starters'),i);
- $('browse').onclick=()=>openChooser(0);
  $('new').onclick=()=>{if(!hasDesign()||confirm('Start a new bouquet? You can undo this.'))loadDesign(blank())};
  $('codes').onclick=()=>openPanel('index');
  $('back').onclick=()=>historyStep(past,future);$('forward').onclick=()=>historyStep(future,past);

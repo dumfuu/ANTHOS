@@ -10,7 +10,7 @@ const url=pathToFileURL(resolve(process.argv[2]||'dist/index.html')).href;
  await open('#gift=2-AA2%7CHi');await click('#unwrap');assert.equal(await p.textContent('#piece'),'Hi');
  await click('#edit');await click('[data-pane=settings]');await click('#legacy');await click('#close');await p.fill('#code','2-AC1,3-AL2');await click('#generate');
  assert.match(await p.textContent('#totals'),/^5 /);
- await open('');await click('#welcome [data-starter="3"]');await click('#send');await click('#share button:text-is("Gift")');
+ await open('');await click('#showLibrary');await click('#types button:text("Templates")');await click('#tiles [data-starter="3"]');await click('#send');await click('#share button:text-is("Gift")');
  await p.fill('#recipient','Mira');await p.fill('#note','Love 🌼 | وردة <b>hello</b>');
  await click('#share input[type=checkbox]');await click('summary:text("Box & ribbon")');
  await p.selectOption('#share select >> nth=0','Constellation');await click('summary:text("Atmosphere")');

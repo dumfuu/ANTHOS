@@ -7,10 +7,10 @@ try{
  const download=async selector=>{const [f]=await Promise.all([p.waitForEvent('download'),click(selector)]);return fs.readFileSync(await f.path())};
  const upload=async buffer=>{await p.locator('#album input[type=file]').setInputFiles({name:'backup.anthos',mimeType:'application/json',buffer})};
  await p.goto(pathToFileURL(path.resolve('dist/index.html')).href);
- await click('[data-starter="0"]');await click('#save');
+ await click('#types button:text("Templates")');await click('#tiles [data-starter="0"]');await click('#save');
  await p.fill('#saveForm input[type=text]','Tea <b>rose</b>');await click('#saveForm input[type=checkbox]');
  await click('#saveForm button.primary');await p.reload();
- assert(await p.isVisible('#welcome'));await click('[data-pane=album]');await p.waitForSelector('.saved');
+ assert(await p.isHidden('#controls'));await click('[data-pane=album]');await p.waitForSelector('.saved');
  assert.equal(await p.textContent('.saved h2'),'Tea <b>rose</b>');assert(await p.isVisible('.saved .loved'));
  const backup=await download('#album button:text("Back up all")');
  assert(JSON.parse(backup).items[0].photo.length>1000);

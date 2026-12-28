@@ -1,4 +1,4 @@
-const speciesTabs=['Flowers','Foliage','Wrapping','Accessories'];
+const speciesTabs=['Flowers','Foliage','Wrapping','Accessories','Templates'];
 const allAssets=[...Object.keys(plants),...sheets.slice(1).map((_,i)=>'W'+(i+1)),...Object.keys(ribbons).map(x=>'T'+x)];
 const usage=local('usage',{}),assetFav=new Set(local('favourites',[]));
 let family=0,chosen='',choice='',amount=1;
@@ -21,6 +21,13 @@ function favButton(el,id){
 }
 function drawTiles(){
  const tiles=$('tiles'),query=$('find').value.toLowerCase().trim(),f=filters;
+ if(speciesTabs[family]==='Templates'){
+  tiles.replaceChildren();
+  const grid=node('div',tiles,'templateGrid');
+  ideas(grid,query);
+  if(!grid.children.length)node('p',grid,'empty','No matching templates.');
+  return;
+ }
  const ids=allAssets.filter(id=>{
   if(!matchesFamily(id))return false;
   const p=plants[id];
@@ -54,6 +61,8 @@ function criteria(){
  btn(panel,'text','Clear filters',()=>{Object.assign(filters,{sort:'Featured',fav:false,form:'All',size:'All',colour:'All',shape:'All'});criteria();drawTiles()});
 }
 function openFamily(i){
+ $('filter').hidden=speciesTabs[i]==='Templates';
+ if($('filter').hidden)$('criteria').hidden=true;
  family=i;chosen='';$('find').value='';$('find').placeholder='Search '+speciesTabs[i].toLowerCase();
  filters.shape=filters.form=filters.size='All';
  tabs($('types'),speciesTabs,speciesTabs[i],v=>openFamily(speciesTabs.indexOf(v)));

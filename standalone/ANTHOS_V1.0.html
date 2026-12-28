@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JYEBFkiovvFV60pF2H1GeR4wNTlNIS6uDHWWHuJDrF4='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TjRDXVtmPK1F+0+hbV/5XRjpOcxP8zUiuBATK9Aou1g='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -243,8 +243,10 @@ footer:has(#composer:not([hidden])),footer:has(#caption:not([hidden])),body.givi
 .starter img{width:100%;height:clamp(108px,13vw,204px);object-fit:contain;filter:drop-shadow(0 6px 6px #0002)}
 .starter span{font:clamp(14px,1.19vw,19px) var(--serif);color:#f2dfcd}
 #welcome .text{font-size:13px}
-#ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0}
-#ideas .wide{margin:0}
+#types{flex-wrap:wrap}
+.templateGrid{grid-column:1/-1}
+#ideas,.templateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0}
+#ideas .wide,.templateGrid .wide{margin:0}
 body.giving #room,body.focus #room{grid-template-columns:1fr}
 body.giving #stage,body.focus #stage,body.giving footer{grid-column:1}
 body.giving .rail,body.focus .rail,body.focus header,body.focus footer,body.giving #dock,body.focus #dock{display:none}
@@ -418,11 +420,6 @@ body.giving #room footer{grid-column:1;grid-row:3;padding:6px 0;min-width:0}
 </aside>
 <section id="stage" aria-label="Bouquet viewer">
  <canvas id="canvas" tabindex="0" aria-label="3D bouquet. Drag to turn and tilt, pinch or scroll to zoom."></canvas>
- <div id="welcome"><div id="crest" aria-hidden="true"></div>
-  <h1>Start a bouquet</h1><p>Pick a flower or open a finished arrangement.</p>
-  <button id="browse" class="primary">Browse flowers</button>
-  <div id="starters"></div><button class="text" data-pane="ideas">All arrangements <i data-icon="next"></i></button>
- </div>
  <div id="particles" aria-hidden="true"></div>
  <button id="unwrap" hidden><span>Tap to open</span></button>
  <div id="controls">
@@ -3006,7 +3003,7 @@ function persist(key,obj){
 
 
 // ---- library ----
-const speciesTabs=['Flowers','Foliage','Wrapping','Accessories'];
+const speciesTabs=['Flowers','Foliage','Wrapping','Accessories','Templates'];
 const allAssets=[...Object.keys(plants),...sheets.slice(1).map((_,i)=>'W'+(i+1)),...Object.keys(ribbons).map(x=>'T'+x)];
 const usage=local('usage',{}),assetFav=new Set(local('favourites',[]));
 let family=0,chosen='',choice='',amount=1;
@@ -3029,6 +3026,13 @@ function favButton(el,id){
 }
 function drawTiles(){
  const tiles=$('tiles'),query=$('find').value.toLowerCase().trim(),f=filters;
+ if(speciesTabs[family]==='Templates'){
+  tiles.replaceChildren();
+  const grid=node('div',tiles,'templateGrid');
+  ideas(grid,query);
+  if(!grid.children.length)node('p',grid,'empty','No matching templates.');
+  return;
+ }
  const ids=allAssets.filter(id=>{
   if(!matchesFamily(id))return false;
   const p=plants[id];
@@ -3062,6 +3066,8 @@ function criteria(){
  btn(panel,'text','Clear filters',()=>{Object.assign(filters,{sort:'Featured',fav:false,form:'All',size:'All',colour:'All',shape:'All'});criteria();drawTiles()});
 }
 function openFamily(i){
+ $('filter').hidden=speciesTabs[i]==='Templates';
+ if($('filter').hidden)$('criteria').hidden=true;
  family=i;chosen='';$('find').value='';$('find').placeholder='Search '+speciesTabs[i].toLowerCase();
  filters.shape=filters.form=filters.size='All';
  tabs($('types'),speciesTabs,speciesTabs[i],v=>openFamily(speciesTabs.indexOf(v)));
@@ -3232,7 +3238,6 @@ function legacyMode(){
 }
 function updateTools(){
  const empty=!hasDesign();
- $('welcome').hidden=!empty||giving;
  $('controls').hidden=empty||closedBox;
  $('remix').hidden=giving||!design.groups.length;
  $('history').hidden=giving;
@@ -3309,10 +3314,11 @@ function focusView(){
  }else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  resize();
 }
-function ideas(){
- const box=$('ideas');box.replaceChildren();
- for(let i=0;i<titles.length;i++)starter(box,i);
+function ideas(box=$('ideas'),query=''){
+ box.replaceChildren();
+ for(let i=0;i<titles.length;i++)if(titles[i].toLowerCase().includes(query))starter(box,i);
  for(const [name,code] of examples){
+  if(!name.toLowerCase().includes(query))continue;
   const item=btn(box,'wide',name,()=>generate(code));item.title=code;
  }
 }
@@ -3321,9 +3327,6 @@ function starter(box,i){
  thumb(b,'demo'+i);node('span',b,'',titles[i]);
 }
 function installStudio(){
- const crest=$('mark').parentNode.cloneNode(true);crest.firstElementChild.removeAttribute('id');$('crest').append(crest);
- for(let i of [0,3,4])starter($('starters'),i);
- $('browse').onclick=()=>openChooser(0);
  $('new').onclick=()=>{if(!hasDesign()||confirm('Start a new bouquet? You can undo this.'))loadDesign(blank())};
  $('codes').onclick=()=>openPanel('index');
  $('back').onclick=()=>historyStep(past,future);$('forward').onclick=()=>historyStep(future,past);

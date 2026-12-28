@@ -38,7 +38,7 @@ const html=require('node:fs').readFileSync(process.argv[2]||'dist/index.html');
   await p.goto(base+'#publisher');await p.waitForSelector('#remember');return p;
  }
  const status=async(p,phrase)=>p.waitForFunction(s=>document.getElementById('connection')?.textContent.includes(s),phrase);
- const put=async p=>{await p.click('#close');await p.click('#welcome [data-starter="0"]');await p.click('#send');await p.click('#publish');await p.waitForSelector('#short')};
+ const put=async p=>{await p.click('#close');await p.click('#types button:text("Templates")');await p.click('#tiles [data-starter="0"]');await p.click('#send');await p.click('#publish');await p.waitForSelector('#short')};
  const verifyStore=async(p)=>{
   const stored=await p.evaluate(async()=>{
    const db=await new Promise(resolve=>{const r=indexedDB.open('anthos-publisher-v1');r.onsuccess=()=>resolve(r.result)});

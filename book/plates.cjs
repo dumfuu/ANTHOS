@@ -6,7 +6,7 @@ fs.writeFileSync('proof/register.json',JSON.stringify(register));
 (async()=>{const browser=await require('../tests/browser.cjs')();try{
  const p=await browser.newPage({viewport:{width:1440,height:890},reducedMotion:'reduce'});
  await p.goto(pathToFileURL(resolve('dist/index.html')).href);
- await p.click('#welcome [data-starter="0"]');await p.waitForTimeout(400);
+ await p.click('#types button:text("Templates")');await p.click('#tiles [data-starter="0"]');await p.waitForTimeout(400);
  await p.screenshot({path:'proof/studio.jpg',quality:94});
  await p.setViewportSize({width:390,height:844});await p.click('#showComposition');await p.click('.pieceName');
  await p.waitForTimeout(200);await p.screenshot({path:'proof/inspector.jpg',quality:93});

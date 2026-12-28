@@ -120,8 +120,10 @@ footer:has(#composer:not([hidden])),footer:has(#caption:not([hidden])),body.givi
 .starter img{width:100%;height:clamp(108px,13vw,204px);object-fit:contain;filter:drop-shadow(0 6px 6px #0002)}
 .starter span{font:clamp(14px,1.19vw,19px) var(--serif);color:#f2dfcd}
 #welcome .text{font-size:13px}
-#ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0}
-#ideas .wide{margin:0}
+#types{flex-wrap:wrap}
+.templateGrid{grid-column:1/-1}
+#ideas,.templateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0}
+#ideas .wide,.templateGrid .wide{margin:0}
 body.giving #room,body.focus #room{grid-template-columns:1fr}
 body.giving #stage,body.focus #stage,body.giving footer{grid-column:1}
 body.giving .rail,body.focus .rail,body.focus header,body.focus footer,body.giving #dock,body.focus #dock{display:none}

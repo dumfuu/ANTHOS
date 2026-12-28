@@ -8,7 +8,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url'),assert=
  await p.goto(pathToFileURL(resolve('dist/index.html')).href);
  await p.fill('#find','Peruvian');assert.equal(await p.locator('.tile').count(),1);
  await click('.tile .fave');await p.fill('#find','');await click('#filter');await click('#criteria input[type=checkbox]');assert.equal(await p.locator('.tile').count(),1);
- await click('button:text("Clear filters")');await click('#filter');await click('#welcome [data-starter="0"]');
+ await click('button:text("Clear filters")');await click('#filter');await click('#types button:text("Templates")');await click('#tiles [data-starter="0"]');
  await click('#editor .pieceName');await p.selectOption('#editor select','Perimeter');await value('[data-control=spacing]','130');
  await click('#editor button:text("Use global settings")');assert.equal(await p.inputValue('[data-control=spacing]'),'100');
  await click('.return');await click('[aria-label="Edit Tissue paper"]');
